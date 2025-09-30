@@ -1,0 +1,133 @@
+<% layout("layouts/boilerplate") -%>
+
+<body>
+    <div class="container my-5">
+
+        <% if (listing) { %>
+            <h3 class="text-center fw-bold mb-4"><%= listing.title %></h3>
+
+            <div class="listing-detail-card">
+
+                <!-- Listing Image -->
+                <div class="card-img-container mb-3">
+                    <img 
+                      src="<%= listing.image && listing.image.url ? listing.image.url : '/images/default.jpg' %>" 
+                      alt="Listing Image" 
+                      class="card-img-top">
+                </div>
+
+                <!-- Listing Details -->
+                <div class="card-body">
+                    <% if(listing.owner) { %>
+                        <p><i>Owned By: <%= listing.owner.username %></i></p>
+                    <% } else { %>
+                        <p><i>Owned By: Unknown</i></p>
+                    <% } %>
+
+                    <p class="card-description"><%= listing.description %></p>
+                    <p class="card-location text-muted">
+                        📍 <%= listing.location %>, <%= listing.country %>
+                    </p>
+                    <p class="card-price">
+                        Price: &#8377; <%= listing.price %> / night
+                    </p>
+
+                    <% if(currUser && listing.owner && currUser._id.equals(listing.owner._id)){ %> 
+                        <button type="button" class="btn-airbnb btn-sm" onclick="window.location.href='/listings/<%= listing._id %>/edit'">Edit</button>
+                        <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST" style="margin-top: 1rem;">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    <% } %>
+                </div>
+
+                <!-- Review Form -->
+                <% if(currUser){ %>
+                    <div class="container my-4">
+                        <hr>
+                        <h4>Leave a review here!</h4>
+                        <form action="/listings/<%= listing._id %>/reviews" method="POST">
+
+                            <div class="mb-4 mt-3">
+                                <fieldset class="starability-slot">
+                                    <legend>Rating:</legend>
+                                    <input type="radio" id="no-rate" class="input-no-rate" name="reviews[rating]" value="0" checked aria-label="No rating." />
+                                    <input type="radio" id="first-rate1" name="reviews[rating]" value="1" />
+                                    <label for="first-rate1" title="Terrible">1 star</label>
+                                    <input type="radio" id="first-rate2" name="reviews[rating]" value="2" />
+                                    <label for="first-rate2" title="Not good">2 stars</label>
+                                    <input type="radio" id="first-rate3" name="reviews[rating]" value="3" />
+                                    <label for="first-rate3" title="Average">3 stars</label>
+                                    <input type="radio" id="first-rate4" name="reviews[rating]" value="4" />
+                                    <label for="first-rate4" title="Very good">4 stars</label>
+                                    <input type="radio" id="first-rate5" name="reviews[rating]" value="5" />
+                                    <label for="first-rate5" title="Amazing">5 stars</label>
+                                </fieldset>
+                            </div>
+
+                            <div class="mb-4 mt-3">
+                                <label for="comment" class="form-label">Comment</label>
+                                <textarea name="reviews[comment]" id="comment" cols="30" rows="5" class="form-control"></textarea>
+                            </div>
+
+                            <div class="mb-4 mt-3">
+                                <button class="btn btn-outline-dark">Submit</button>
+                            </div>
+                        </form>
+                        <hr>
+                    </div>
+                <% } %>
+
+                <!-- All Reviews -->
+                <h4 class="mb-3"><b>All Reviews</b></h4>
+                <div class="row">
+                    <% for (let review of listing.reviews) { %>
+                        <% if (review && review.author) { %>
+                            <div class="review-card col-5 ms-3 mb-3">
+                                <div class="review-card-body">
+                                    <h5 class="review-card-title">@<%= review.author.username %></h5>
+                                    <p class="starability-result review-card-txt" data-rating="<%= review.rating %>"></p>
+                                    <p class="review-card-txt"><%= review.comment %></p>
+                                </div>
+                                <% if(currUser && review.author && currUser._id.equals(review.author._id)) { %>
+                                    <form class="mb-3" method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+                                        <button class="btn btn-sm btn-dark">Delete</button>
+                                    </form>
+                                <% } %>
+                            </div>
+                        <% } %>
+                    <% } %>
+                </div>
+
+                <!-- Map Section (After Reviews) -->
+                <div class="my-4">
+                    <hr>
+                    <h4>Where you'll be</h4>
+                    <div id="map" style="height: 300px; width: 100%; border-radius: 8px;"></div>
+                </div>
+
+            </div> <!-- /.listing-detail-card -->
+
+        <% } else { %>
+            <h3 class="text-center fw-bold text-danger">Listing not found!</h3>
+        <% } %>
+
+    </div> <!-- /.container -->
+
+    <!-- MapTiler SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@maptiler/sdk@1.0.8/dist/maptilersdk.umd.js"></script>
+
+    <!-- Map Initialization -->
+    <script>
+        const mapApi = "<%= process.env.MAP_API %>";
+        const listingData = JSON.parse('<%- JSON.stringify(listing || {}) %>');
+    </script>
+
+    <script src="/js/map.js"></script>
+</body>
+
+
+
+
+
+
+

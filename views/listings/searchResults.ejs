@@ -1,0 +1,37 @@
+<% layout("layouts/boilerplate") -%>
+
+<div class="container my-5">
+
+
+  <!-- Search Results Title -->
+ <div class="d-flex justify-content-center">
+  <h5 class="mb-4" style="margin-right: 50px">Search Results for "<%= query %>"</h5>
+</div>
+
+<% if (listings.length > 0) { %>
+    <div class="row">
+      <% listings.forEach(listing => { %>
+        <div class="col-md-4 mb-3">
+          <div class="card listing-card h-100">
+            <div class="card-img-container">
+              <img src="<%= listing.image.url %>" class="card-img-top" alt="<%= listing.title %>">
+            </div>
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">
+                <a href="/listings/<%= listing._id %>"><%= listing.title %></a>
+              </h5>
+              <p class="card-text"><%= listing.location %>, <%= listing.country %></p>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <p>No listings found matching "<%= query %>".</p>
+  <% } %>
+</div>
+
+
+
+
+

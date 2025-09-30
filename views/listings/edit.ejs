@@ -1,0 +1,59 @@
+<% layout("layouts/boilerplate") -%>
+
+
+    <div class="container my-5">
+        <h3 class="text-center fw-bold mb-4">Edit Listing</h3>
+
+        <form action="/listings/<%= listing._id %>?_method=PUT" method="POST" novalidate class="listing-form needs-validation"  enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" id="title" name="listing[title]" class="form-control" placeholder="Enter title" value="<%= listing.title %>" required>
+                <div class="valid-feedback">Title looks good!</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea id="description" name="listing[description]" class="form-control" rows="4" placeholder="Enter description" required><%= listing.description %></textarea>
+                <div class="invalid-feedback">Description looks short!</div>
+            </div>
+
+            <!-- <div class="mb-3">
+                <label for="imageFilename" class="form-label">Image Filename</label>
+                <input type="text" id="imageFilename" name="listing[image][filename]" class="form-control" placeholder="Enter image filename" value="<%= listing.image.filename %>" required>
+                <div class="invalid-feedback">Image should be valid!</div>
+            </div> -->
+            Original image <br>
+            <div class="mb-3" style="width: 100%; max-width: 300px; height: 200px;   overflow: hidden;">
+            <img src="<%= originalImageUrl %>" alt="" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+
+
+            <div class="mb-3">
+                <label for="image" class="form-label">Upload New Image</label>
+                <input type="file" id="image" name="image" class="form-control" accept="image/*">
+            </div>
+
+            <div class="mb-3">
+                <label for="price" class="form-label">Price (₹ per night)</label>
+                <input type="number" id="price" name="listing[price]" class="form-control" placeholder="Enter price" value="<%= listing.price %>" required>
+                <div class="invalid-feedback">Price should be valid!</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input type="text" id="location" name="listing[location]" class="form-control" placeholder="Enter location" value="<%= listing.location %>" required>
+                <div class="invalid-feedback">Location should be valid!</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="country" class="form-label">Country</label>
+                <input type="text" id="country" name="listing[country]" class="form-control" placeholder="Enter country" value="<%= listing.country %>" required>
+                <div class="invalid-feedback">Country name should be valid!</div>
+            </div>
+
+            <button type="submit" class="btn-airbnb">Update Listing</button>
+        </form>
+    </div>
+    <script src="/js/script.js"></script>
+
